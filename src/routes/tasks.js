@@ -60,18 +60,30 @@ router.patch('/:id', (req, res) => {
         return res.status(400).json({ message: 'Güncellenecek alan belirtilmedi.' });
     }
 
-    const alanlar = ['title', 'description', 'status', 'priority', 'assignee'];
-    let guncellendi = false;
-
-    alanlar.forEach(alan => {
-        if (req.body[alan] !== undefined) {
-            gorev[alan] = req.body[alan];
-            guncellendi = true;
-        }
-    });
-
-    if (!guncellendi) {
+    if (req.body.title === undefined && req.body.description === undefined &&
+        req.body.status === undefined && req.body.priority === undefined &&
+        req.body.assignee === undefined) {
         return res.status(400).json({ message: 'Güncellenecek alan belirtilmedi.' });
+    }
+
+    if (req.body.title !== undefined) {
+        gorev.title = req.body.title;
+    }
+
+    if (req.body.description !== undefined) {
+        gorev.description = req.body.description;
+    }
+
+    if (req.body.status !== undefined) {
+        gorev.status = req.body.status;
+    }
+
+    if (req.body.priority !== undefined) {
+        gorev.priority = req.body.priority;
+    }
+
+    if (req.body.assignee !== undefined) {
+        gorev.assignee = req.body.assignee;
     }
 
     gorevleriYaz(gorevler);
