@@ -3,24 +3,34 @@
 Görev ve proje yönetimi için yaptığım bir REST API. Node.js ve Express ile yazdım.
 Görev eklenebiliyor, listelenebiliyor, güncellenebiliyor ve silinebiliyor. Görevler `data/tasks.json` dosyasında tutuluyor.
 
-## Kurulum
+## Projeyi oluştururken
+
+Projeyi şu komutlarla oluşturdum:
+
+```
+npm init -y
+npm install express
+```
+
+## Kurulum ve çalıştırma
 
 Bilgisayarda Node.js kurulu olmalı.
 
 1. Projeyi indirin (Code > Download ZIP) ve klasörü açın.
-2. Klasörde terminal açıp paketleri kurun:
+2. Klasörde terminal açıp paketleri kurun (`package.json` içindeki express kurulur):
 
 ```
-npm install
+npm i
 ```
 
-3. Sunucuyu başlatın:
+3. `src` klasörüne geçip sunucuyu başlatın:
 
 ```
-npm start
+cd src
+node --watch server.js
 ```
 
-Terminalde `Sunucu Şu Portta Çalışıyor: http://localhost:3000` yazısı çıkınca API hazırdır.
+Terminalde `Sunucu Şu Portta Çalışıyor: http://localhost:3000` yazısı çıkınca API hazırdır. `--watch` sayesinde kodda değişiklik yapınca sunucu kendiliğinden yeniden başlıyor.
 
 ## Endpointler
 
