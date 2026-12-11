@@ -1,0 +1,5 @@
+$kind: http-request
+name: 3 - Görev Detayı (GET :id)
+url: "{{baseUrl}}/tasks/{{id}}"
+method: GET
+order: 3000

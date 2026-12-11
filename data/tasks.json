@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1797026687300,
+    "title": "Veri modeli tasarlanacak",
+    "description": "Görev alanları ve endpoint listesi belirlenecek",
+    "status": "completed",
+    "priority": "medium",
+    "assignee": "ayse",
+    "createdAt": "2026-12-11T22:04:47.300Z"
+  },
+  {
+    "id": 1797026779861,
+    "title": "Login API'si yazılacak",
+    "description": "",
+    "status": "todo",
+    "priority": "high",
+    "assignee": "musa",
+    "createdAt": "2026-12-11T22:06:19.861Z"
+  },
+  {
+    "id": 1797027305066,
+    "title": "Postman testleri hazırlanacak",
+    "description": "Tüm CRUD endpoint'leri test edilecek",
+    "status": "in-progress",
+    "priority": "high",
+    "assignee": "musa",
+    "createdAt": "2026-12-11T22:15:05.066Z"
+  },
+  {
+    "id": 1797030385882,
+    "title": "Backend Geliştiriyorum",
+    "description": "",
+    "status": "todo",
+    "priority": "high",
+    "assignee": "celal",
+    "createdAt": "2026-12-11T23:06:25.882Z"
+  }
+]

@@ -1,0 +1,5 @@
+$kind: collection
+description: TASKFLOW görev yönetim API'sinin CRUD testleri. Önce 1. isteği (Görev Ekle) gönderin; dönen id otomatik olarak {{id}} değişkenine kaydedilir.
+variables:
+  baseUrl: http://localhost:3000
+  id: ""
