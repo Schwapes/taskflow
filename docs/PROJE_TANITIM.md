@@ -1,66 +1,49 @@
-# TASKFLOW — Proje Tanıtım Dokümanı
+# TASKFLOW Proje Tanıtımı
 
-## Amaç
+## Projenin amacı
 
-Bu proje, Node.js Backend Programlama eğitiminde öğrenilen konuları (Node.js, Express.js, REST API, routing, middleware, CRUD ve JSON ile veri yönetimi) uygulamalı olarak göstermek için geliştirilmiştir.
+Bu projeyi Node.js Backend eğitiminde öğrendiklerimi uygulamak için yaptım. Projede Node.js, Express, routing, middleware, CRUD işlemleri ve JSON dosyasıyla veri saklama konularını kullandım.
 
 ## Senaryo
 
-Bir yazılım şirketi, ekip içindeki görevleri ve bu görevlerden kimin sorumlu olduğunu takip etmek istemektedir. Bunun için görevlerin oluşturulabildiği, çalışanlara atanabildiği, durum ve önceliklerinin takip edilip güncellenebildiği bir sisteme ihtiyaç vardır.
+Bir yazılım şirketi, ekipteki görevleri ve bu görevlerden kimin sorumlu olduğunu takip etmek istiyor. Görevlerin eklenebildiği, bir çalışana atanabildiği, durumunun ve önceliğinin takip edilebildiği bir sisteme ihtiyaç var.
 
-TASKFLOW bu ihtiyaç için geliştirilmiş bir REST API'dir. Arayüzü yoktur. Postman gibi bir araç ya da ileride yazılacak bir web/mobil uygulama bu API'ye istek göndererek görevleri yönetir.
+TASKFLOW bu iş için yazdığım bir REST API. Arayüzü yok, istekler Postman ile gönderiliyor.
 
-## Sistem Özellikleri
+## Sistemin özellikleri
 
-| İhtiyaç | Sistemdeki karşılığı |
-|---|---|
-| Görev oluşturma | `POST /tasks` |
-| Görevleri görüntüleme | `GET /tasks` ve `GET /tasks/:id` |
-| Çalışana atama | Görevdeki `assignee` alanı |
-| Durum takibi | `status` alanı: `todo` → `in-progress` → `completed` |
-| Öncelik yönetimi | `priority` alanı: `low`, `medium`, `high` |
-| Görev güncelleme | `PATCH /tasks/:id` ile sadece gönderilen alanlar değişir |
-| Görev silme | `DELETE /tasks/:id` |
-| İstek kaydı | Logger middleware: her isteğin method, endpoint ve zamanı konsola yazılır |
+- Yeni görev eklenebiliyor (POST /tasks)
+- Tüm görevler listelenebiliyor (GET /tasks)
+- Tek bir görev görüntülenebiliyor (GET /tasks/:id)
+- Görev güncellenebiliyor (PATCH /tasks/:id). Sadece gönderilen alanlar değişiyor.
+- Görev silinebiliyor (DELETE /tasks/:id)
+- Görev bir çalışana atanabiliyor (`assignee` alanı)
+- Görevin durumu takip edilebiliyor (`status` alanı: todo, in-progress, completed)
+- Göreve öncelik verilebiliyor (`priority` alanı: low, medium, high)
+- Gelen her istek logger middleware ile konsola yazılıyor (method, adres ve zaman)
 
-## Veri Modeli
+## Veri
 
-Her görev şu alanlardan oluşur:
+Bir görev şu alanlardan oluşuyor: `id`, `title`, `description`, `status`, `priority`, `assignee`, `createdAt`.
 
-| Alan | Açıklama |
-|---|---|
-| `id` | Görev numarası, sunucu tarafından `Date.now()` ile verilir |
-| `title` | Görev başlığı (zorunlu) |
-| `description` | Görev açıklaması |
-| `status` | Durum: `todo`, `in-progress`, `completed` (varsayılan `todo`) |
-| `priority` | Öncelik: `low`, `medium`, `high` (varsayılan `medium`) |
-| `assignee` | Görevin atandığı çalışan |
-| `createdAt` | Oluşturulma zamanı |
+Görevleri `data/tasks.json` dosyasında saklıyorum. Dosyayı `fs` modülüyle okuyup yazıyorum, bu sayede sunucu kapanıp açılsa da veriler kaybolmuyor.
 
-Görevler `data/tasks.json` dosyasında saklanır ve Node.js'in `fs` modülüyle okunup yazılır. Bu sayede sunucu kapanıp açıldığında veriler kaybolmaz.
+## Hatalar
 
-## Hata Yönetimi
+- Başlık (title) gönderilmeden görev eklenmeye çalışılırsa 400 hatası dönüyor.
+- Güncellemede hiçbir alan gönderilmezse 400 hatası dönüyor.
+- Olmayan bir görev istenirse 404 hatası dönüyor.
 
-| Durum | HTTP Kodu |
-|---|---|
-| `title` alanı gönderilmeden görev eklenmeye çalışılırsa | `400 Bad Request` |
-| Güncelleme isteğinde değiştirilecek alan yoksa | `400 Bad Request` |
-| İstenen id'ye sahip görev yoksa | `404 Not Found` |
+## Dosya yapısı
 
-## Mimari
+Kodu derste gördüğümüz klasör yapısına göre böldüm:
 
-Proje, her dosyanın tek bir görevi olacak şekilde katmanlara ayrılmıştır:
+- `server.js` sunucuyu 3000 portunda başlatıyor.
+- `app.js` Express'i ayarlıyor, middleware ve route'ları bağlıyor.
+- `routes/tasks.js` CRUD işlemlerinin olduğu dosya.
+- `middleware/logger.js` istekleri konsola yazan middleware.
+- `utils/dosya.js` json dosyasını okuyan ve yazan fonksiyonlar.
 
-- **server.js:** Sunucuyu 3000 portunda başlatır.
-- **app.js:** Express uygulamasını tanımlar, middleware'leri ve route'ları bağlar.
-- **routes/tasks.js:** `/tasks` adresine gelen istekleri karşılayan CRUD işlemleri (Express Router).
-- **middleware/logger.js:** Her isteği kayıt altına alan middleware.
-- **utils/dosya.js:** JSON dosyasını okuyan ve yazan yardımcı fonksiyonlar.
+## Kullanılan teknolojiler
 
-Bir isteğin akışı: `İstek → express.json() → logger → routes/tasks.js → utils/dosya.js → Yanıt`
-
-## Kullanılan Teknolojiler
-
-Node.js · Express.js · JSON (fs modülü) · Postman
-
-Kurulum adımları için `README.md`, test ekran görüntüleri için `docs/postman` klasörüne bakınız.
+Node.js, Express.js, Postman

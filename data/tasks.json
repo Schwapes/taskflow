@@ -14,7 +14,7 @@
     "description": "",
     "status": "todo",
     "priority": "high",
-    "assignee": "musa",
+    "assignee": "celal",
     "createdAt": "2026-12-11T22:06:19.861Z"
   },
   {
@@ -23,7 +23,7 @@
     "description": "Tüm CRUD endpoint'leri test edilecek",
     "status": "in-progress",
     "priority": "high",
-    "assignee": "musa",
+    "assignee": "celal",
     "createdAt": "2026-12-11T22:15:05.066Z"
   },
   {

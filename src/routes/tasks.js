@@ -3,7 +3,7 @@ const { gorevleriOku, gorevleriYaz } = require('../utils/dosya');
 
 const router = express.Router();
 
-// POST /tasks → yeni görev ekler
+// POST /tasks: yeni görev ekler
 router.post('/', (req, res) => {
     if (!req.body || !req.body.title) {
         return res.status(400).json({ message: 'title alanı zorunludur.' });
@@ -27,13 +27,13 @@ router.post('/', (req, res) => {
     res.status(201).json(yeniGorev);
 });
 
-// GET /tasks → tüm görevleri listeler
+// GET /tasks: tüm görevleri listeler
 router.get('/', (req, res) => {
     const gorevler = gorevleriOku();
     res.status(200).json(gorevler);
 });
 
-// GET /tasks/:id → tek bir görevi getirir
+// GET /tasks/:id: tek bir görevi getirir
 router.get('/:id', (req, res) => {
     const gorevId = parseInt(req.params.id);
     const gorevler = gorevleriOku();
@@ -46,7 +46,7 @@ router.get('/:id', (req, res) => {
     res.status(200).json(gorev);
 });
 
-// PATCH /tasks/:id → görevin gönderilen alanlarını günceller
+// PATCH /tasks/:id: görevin gönderilen alanlarını günceller
 router.patch('/:id', (req, res) => {
     const gorevId = parseInt(req.params.id);
     const gorevler = gorevleriOku();
@@ -78,7 +78,7 @@ router.patch('/:id', (req, res) => {
     res.status(200).json(gorev);
 });
 
-// DELETE /tasks/:id → görevi siler
+// DELETE /tasks/:id: görevi siler
 router.delete('/:id', (req, res) => {
     const gorevId = parseInt(req.params.id);
     const gorevler = gorevleriOku();

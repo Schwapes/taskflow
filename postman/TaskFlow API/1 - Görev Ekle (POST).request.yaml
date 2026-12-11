@@ -10,7 +10,7 @@ body:
       "title": "Login API'si yazılacak",
       "description": "Kullanıcı girişi için endpoint",
       "priority": "high",
-      "assignee": "musa"
+      "assignee": "celal"
     }
 scripts:
   - type: afterResponse

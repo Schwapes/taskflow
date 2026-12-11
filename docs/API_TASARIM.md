@@ -1,21 +1,16 @@
-# TASKFLOW — Veri Modeli ve API Tasarımı
+# TASKFLOW API Tasarımı
 
-## 1. Senaryo
-
-Bir yazılım şirketi, ekipteki görevleri ve bu görevlerden kimin sorumlu olduğunu takip etmek istiyor.
-TASKFLOW bu iş için yazılmış bir REST API'dir: görev eklenir, bir çalışana atanır, durumu ve önceliği güncellenir, gerektiğinde silinir.
-
-## 2. Veri Modeli — Görev (Task)
+## Görev (Task) veri modeli
 
 | Alan | Açıklama | Örnek |
 |---|---|---|
-| `id` | Görevin numarası, sunucu verir (`Date.now()`) | `1765530000000` |
-| `title` | Görevin başlığı (zorunlu) | `"Login API'si yazılacak"` |
-| `description` | Görevin açıklaması | `"Kullanıcı girişi için endpoint"` |
-| `status` | Durum: `todo` / `in-progress` / `completed` | `"todo"` |
-| `priority` | Öncelik: `low` / `medium` / `high` | `"high"` |
-| `assignee` | Görevin atandığı çalışan | `"musa"` |
-| `createdAt` | Oluşturulma zamanı, sunucu verir | `"2026-12-12T10:00:00.000Z"` |
+| id | Görevin numarası, sunucu verir (Date.now()) | 1765530000000 |
+| title | Görevin başlığı (zorunlu) | "Login API'si yazılacak" |
+| description | Görevin açıklaması | "Kullanıcı girişi için endpoint" |
+| status | Durum: todo, in-progress, completed | "todo" |
+| priority | Öncelik: low, medium, high | "high" |
+| assignee | Görevin atandığı kişi | "celal" |
+| createdAt | Oluşturulma zamanı, sunucu verir | "2026-12-12T10:00:00.000Z" |
 
 Örnek görev:
 
@@ -26,53 +21,48 @@ TASKFLOW bu iş için yazılmış bir REST API'dir: görev eklenir, bir çalış
   "description": "Kullanıcı girişi için endpoint",
   "status": "todo",
   "priority": "high",
-  "assignee": "musa",
+  "assignee": "celal",
   "createdAt": "2026-12-12T10:00:00.000Z"
 }
 ```
 
-Görevler `data/tasks.json` dosyasında saklanır (fs ile okunup yazılır). Böylece sunucu kapanıp açılsa da veriler kaybolmaz.
+Görevler `data/tasks.json` dosyasında tutuluyor.
 
-## 3. Endpoint Listesi
+## Endpoint listesi
 
-Adres: `http://localhost:3000`
+Adres: http://localhost:3000
 
-| # | Method | Endpoint | Ne yapar | Başarılı yanıt |
-|---|---|---|---|---|
-| 1 | `POST` | `/tasks` | Yeni görev ekler | `201` + eklenen görev |
-| 2 | `GET` | `/tasks` | Tüm görevleri listeler | `200` + görev listesi |
-| 3 | `GET` | `/tasks/:id` | Tek bir görevi getirir | `200` + görev |
-| 4 | `PATCH` | `/tasks/:id` | Görevin gönderilen alanlarını günceller | `200` + güncel görev |
-| 5 | `DELETE` | `/tasks/:id` | Görevi siler | `200` + mesaj |
+| Method | Endpoint | Ne yapar | Başarılı cevap |
+|---|---|---|---|
+| POST | /tasks | Yeni görev ekler | 201 + eklenen görev |
+| GET | /tasks | Tüm görevleri listeler | 200 + görev listesi |
+| GET | /tasks/:id | Tek bir görevi getirir | 200 + görev |
+| PATCH | /tasks/:id | Gönderilen alanları günceller | 200 + güncel görev |
+| DELETE | /tasks/:id | Görevi siler | 200 + mesaj |
 
-Hatalar:
+## Hata durumları
 
-| Durum | Kod | Yanıt |
+| Durum | Kod | Cevap |
 |---|---|---|
-| Görev bulunamadı | `404` | `{ "message": "Görev bulunamadı." }` |
-| `title` gönderilmedi | `400` | `{ "message": "title alanı zorunludur." }` |
-| Güncellenecek alan yok | `400` | `{ "message": "Güncellenecek alan belirtilmedi." }` |
+| Görev bulunamadı | 404 | { "message": "Görev bulunamadı." } |
+| title gönderilmedi | 400 | { "message": "title alanı zorunludur." } |
+| Güncellenecek alan yok | 400 | { "message": "Güncellenecek alan belirtilmedi." } |
 
-## 4. Klasör Yapısı
+## Klasör yapısı
 
 ```
 taskflow/
-├── src/
-│   ├── app.js            → Express app tanımı
-│   ├── server.js         → sunucuyu başlatır (PORT dinler)
-│   ├── routes/
-│   │   └── tasks.js      → /tasks endpoint'leri
-│   ├── middleware/
-│   │   └── logger.js     → her isteği kaydeder
-│   └── utils/
-│       └── dosya.js      → tasks.json okuma/yazma (fs)
-├── data/
-│   └── tasks.json        → görevler
-├── docs/                 → dokümanlar ve Postman ekran görüntüleri
-├── postman/              → Postman koleksiyonu
-├── .gitignore
-├── package.json
-└── README.md
+  src/
+    app.js
+    server.js
+    routes/tasks.js
+    middleware/logger.js
+    utils/dosya.js
+  data/tasks.json
+  docs/
+  postman/
+  package.json
+  README.md
 ```
 
-Bir isteğin yolu: `İstek → logger → routes/tasks.js → utils/dosya.js → Yanıt`
+Bir isteğin yolu: logger, sonra routes/tasks.js, sonra utils/dosya.js ve en son cevap.

@@ -1,102 +1,87 @@
-# TASKFLOW — Görev ve Proje Yönetim Sistemi API
+# TASKFLOW
 
-Ekip içindeki görevlerin oluşturulmasını, çalışanlara atanmasını, durum ve öncelik takibini sağlayan bir REST API.
-Node.js ve Express.js ile geliştirilmiştir. Veriler `data/tasks.json` dosyasında saklanır.
-
-## Gereksinimler
-
-- [Node.js](https://nodejs.org) (v18 veya üzeri)
-- [Postman](https://www.postman.com/downloads/) (test için)
+Görev ve proje yönetimi için yaptığım bir REST API. Node.js ve Express ile yazdım.
+Görev eklenebiliyor, listelenebiliyor, güncellenebiliyor ve silinebiliyor. Görevler `data/tasks.json` dosyasında tutuluyor.
 
 ## Kurulum
 
-1. Projeyi indirin (GitHub'da **Code → Download ZIP**) ve klasörü açın.
-2. Proje klasöründe bir terminal açıp bağımlılıkları kurun:
+Bilgisayarda Node.js kurulu olmalı.
 
-   ```bash
-   npm install
-   ```
+1. Projeyi indirin (Code > Download ZIP) ve klasörü açın.
+2. Klasörde terminal açıp paketleri kurun:
+
+```
+npm install
+```
 
 3. Sunucuyu başlatın:
 
-   ```bash
-   npm start
-   ```
+```
+npm start
+```
 
-4. Terminalde şu mesajı görmelisiniz:
+Terminalde `Sunucu Şu Portta Çalışıyor: http://localhost:3000` yazısı çıkınca API hazırdır.
 
-   ```
-   Sunucu Şu Portta Çalışıyor: http://localhost:3000
-   ```
+## Endpointler
 
-## Endpoint'ler
-
-| Method | Endpoint | Açıklama |
+| Method | Adres | Açıklama |
 |---|---|---|
-| `POST` | `/tasks` | Yeni görev ekler |
-| `GET` | `/tasks` | Tüm görevleri listeler |
-| `GET` | `/tasks/:id` | Tek bir görevi getirir |
-| `PATCH` | `/tasks/:id` | Görevin gönderilen alanlarını günceller |
-| `DELETE` | `/tasks/:id` | Görevi siler |
+| POST | /tasks | Yeni görev ekler |
+| GET | /tasks | Tüm görevleri listeler |
+| GET | /tasks/:id | Tek bir görevi getirir |
+| PATCH | /tasks/:id | Görevi günceller |
+| DELETE | /tasks/:id | Görevi siler |
 
-Örnek görev ekleme isteği (`POST /tasks`, Body → raw → JSON):
+Görev eklerken gönderilecek örnek body:
 
 ```json
 {
   "title": "Login API'si yazılacak",
-  "description": "Kullanıcı girişi için endpoint",
   "priority": "high",
-  "assignee": "musa"
+  "assignee": "celal"
 }
 ```
 
-Görev alanları:
+Görevin alanları:
 
-| Alan | Açıklama | Değerler |
-|---|---|---|
-| `title` | Başlık (zorunlu) | yazı |
-| `description` | Açıklama | yazı |
-| `status` | Durum | `todo` (varsayılan), `in-progress`, `completed` |
-| `priority` | Öncelik | `low`, `medium` (varsayılan), `high` |
-| `assignee` | Atanan çalışan | yazı |
+- `title`: görevin başlığı (zorunlu)
+- `description`: açıklama
+- `status`: durum, `todo`, `in-progress` veya `completed` olabilir (gönderilmezse `todo`)
+- `priority`: öncelik, `low`, `medium` veya `high` olabilir (gönderilmezse `medium`)
+- `assignee`: görevin atandığı kişi
 
-`id` ve `createdAt` alanlarını sunucu otomatik verir.
+`id` ve `createdAt` alanlarını sunucu kendisi ekliyor.
 
-## Test
+## Testler
 
-Tüm istekler `postman/TaskFlow API` klasöründe Postman koleksiyonu olarak hazırdır. Postman'de proje klasörünü açtığınızda "TaskFlow API" koleksiyonu görünür. İstekleri 1'den 5'e sırayla gönderin; 1. istekte (Görev Ekle) dönen `id` otomatik olarak sonraki isteklerde kullanılır. Test ekran görüntüleri `docs/postman` klasöründedir.
+İstekleri Postman ile test ettim. Ekran görüntüleri `docs/postman` klasöründe:
 
-### Postman Test Sonuçları
+- [Görev ekleme](docs/postman/01_gorev_ekle.png)
+- [Görev listeleme](docs/postman/02_listele.png)
+- [Görev detayı](docs/postman/03_detay.png)
+- [Görev güncelleme](docs/postman/04_guncelle.png)
+- [Görev silme](docs/postman/05_sil.png)
+- [Olmayan görev, 404 hatası](docs/postman/06_hata_404.png)
+- [Logger çıktısı](docs/postman/07_logger_terminal.png)
 
-| Test | Ekran görüntüsü |
-|---|---|
-| Görev ekleme (`POST /tasks` → 201) | [01_gorev_ekle.png](docs/postman/01_gorev_ekle.png) |
-| Görev listeleme (`GET /tasks` → 200) | [02_listele.png](docs/postman/02_listele.png) |
-| Görev detayı (`GET /tasks/:id` → 200) | [03_detay.png](docs/postman/03_detay.png) |
-| Görev güncelleme (`PATCH /tasks/:id` → 200) | [04_guncelle.png](docs/postman/04_guncelle.png) |
-| Görev silme (`DELETE /tasks/:id` → 200) | [05_sil.png](docs/postman/05_sil.png) |
-| Olmayan görev (`GET /tasks/123` → 404) | [06_hata_404.png](docs/postman/06_hata_404.png) |
-| Logger çıktısı (terminal) | [07_logger_terminal.png](docs/postman/07_logger_terminal.png) |
+Postman istekleri `postman` klasöründe de var.
 
-## Proje Yapısı
+## Klasör yapısı
 
 ```
-taskflow/
-├── src/
-│   ├── app.js               → Express app tanımı
-│   ├── server.js            → sunucuyu başlatır
-│   ├── routes/tasks.js      → /tasks endpoint'leri
-│   ├── middleware/logger.js → istekleri konsola kaydeder
-│   └── utils/dosya.js       → JSON dosya okuma/yazma
-├── data/tasks.json          → görev verileri
-├── docs/                    → dokümanlar ve test ekran görüntüleri
-├── postman/                 → Postman koleksiyonu
-└── package.json
+src/
+  app.js              Express ayarları
+  server.js           sunucuyu başlatır
+  routes/tasks.js     görev endpointleri
+  middleware/logger.js  istekleri konsola yazar
+  utils/dosya.js      json dosyasını okur/yazar
+data/tasks.json       görevler
+docs/                 dokümanlar ve ekran görüntüleri
 ```
 
 ## Logger
 
-Her istek terminale method, endpoint ve zaman bilgisiyle yazılır:
+Her istek terminale şöyle yazılıyor:
 
 ```
 [2026-12-12T10:00:00.000Z] POST /tasks
