@@ -28,9 +28,57 @@ router.post('/', (req, res) => {
 });
 
 // GET /tasks: tüm görevleri listeler
+// İsteğe bağlı filtreler: ?status=completed  ?priority=high  ?sort=createdAt  ?page=1&limit=10
 router.get('/', (req, res) => {
-    const gorevler = gorevleriOku();
+    let gorevler = gorevleriOku();
+
+    // Duruma göre filtreleme
+    if (req.query.status) {
+        gorevler = gorevler.filter(gorev => gorev.status === req.query.status);
+    }
+
+    // Önceliğe göre filtreleme
+    if (req.query.priority) {
+        gorevler = gorevler.filter(gorev => gorev.priority === req.query.priority);
+    }
+
+    // Oluşturulma tarihine göre sıralama (en yeni en üstte)
+    if (req.query.sort === 'createdAt') {
+        gorevler.sort((a, b) => b.id - a.id);
+    }
+
+    // Sayfalama
+    if (req.query.page) {
+        const page = Number(req.query.page) || 1;
+        const limit = Number(req.query.limit) || 10;
+        const startIndex = (page - 1) * limit;
+        gorevler = gorevler.slice(startIndex, startIndex + limit);
+    }
+
     res.status(200).json(gorevler);
+});
+
+// GET /tasks/search?keyword=backend: başlığında veya açıklamasında kelime geçen görevler
+router.get('/search', (req, res) => {
+    if (!req.query.keyword) {
+        return res.status(400).json({ message: 'keyword alanı zorunludur.' });
+    }
+
+    const kelime = req.query.keyword.toLowerCase();
+    const gorevler = gorevleriOku();
+    const sonuc = gorevler.filter(gorev =>
+        gorev.title.toLowerCase().includes(kelime) ||
+        gorev.description.toLowerCase().includes(kelime)
+    );
+
+    res.status(200).json(sonuc);
+});
+
+// GET /tasks/assignee/celal: bir kişiye atanmış görevler
+router.get('/assignee/:name', (req, res) => {
+    const gorevler = gorevleriOku();
+    const sonuc = gorevler.filter(gorev => gorev.assignee === req.params.name);
+    res.status(200).json(sonuc);
 });
 
 // GET /tasks/:id: tek bir görevi getirir

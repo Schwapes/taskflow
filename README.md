@@ -42,6 +42,22 @@ Terminalde `Sunucu Şu Portta Çalışıyor: http://localhost:3000` yazısı ç�
 | PATCH | /tasks/:id | Görevi günceller |
 | DELETE | /tasks/:id | Görevi siler |
 
+### Ek özellikler (isteğe bağlı kısım)
+
+| Method | Adres | Açıklama |
+|---|---|---|
+| GET | /tasks?status=completed | Duruma göre filtreler |
+| GET | /tasks?priority=high | Önceliğe göre filtreler |
+| GET | /tasks?sort=createdAt | En yeni görevler en üstte |
+| GET | /tasks?page=1&limit=10 | Sayfalama |
+| GET | /tasks/search?keyword=backend | Başlık veya açıklamada arama |
+| GET | /tasks/assignee/celal | Bir kişiye atanan görevler |
+| GET | /reports/completed | Tamamlanan görev sayısı |
+| GET | /reports/pending | Bekleyen görev sayısı |
+| GET | /reports/summary | Genel özet |
+
+Filtreler birlikte de kullanılabilir, örneğin `/tasks?status=todo&priority=high`.
+
 Görev eklerken gönderilecek örnek body:
 
 ```json
@@ -83,6 +99,7 @@ src/
   app.js              Express ayarları
   server.js           sunucuyu başlatır
   routes/tasks.js     görev endpointleri
+  routes/reports.js   rapor endpointleri
   middleware/logger.js  istekleri konsola yazar
   utils/dosya.js      json dosyasını okur/yazar
 data/tasks.json       görevler

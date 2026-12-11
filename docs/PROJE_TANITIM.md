@@ -22,6 +22,13 @@ TASKFLOW bu iş için yazdığım bir REST API. Arayüzü yok, istekler Postman 
 - Göreve öncelik verilebiliyor (`priority` alanı: low, medium, high)
 - Gelen her istek logger middleware ile konsola yazılıyor (method, adres ve zaman)
 
+Zorunlu kısmın yanında isteğe bağlı kısımdan şunları da ekledim:
+
+- Duruma ve önceliğe göre filtreleme, sıralama ve sayfalama (query parametreleri ile)
+- Başlık ve açıklamada kelime arama (GET /tasks/search)
+- Kişiye göre görev listeleme (GET /tasks/assignee/:name)
+- Raporlar: tamamlanan, bekleyen görev sayısı ve genel özet (GET /reports/...)
+
 ## Veri
 
 Bir görev şu alanlardan oluşuyor: `id`, `title`, `description`, `status`, `priority`, `assignee`, `createdAt`.
@@ -40,7 +47,8 @@ Kodu derste gördüğümüz klasör yapısına göre böldüm:
 
 - `server.js` sunucuyu 3000 portunda başlatıyor.
 - `app.js` Express'i ayarlıyor, middleware ve route'ları bağlıyor.
-- `routes/tasks.js` CRUD işlemlerinin olduğu dosya.
+- `routes/tasks.js` CRUD işlemlerinin, filtrelemenin ve aramanın olduğu dosya.
+- `routes/reports.js` rapor endpointleri.
 - `middleware/logger.js` istekleri konsola yazan middleware.
 - `utils/dosya.js` json dosyasını okuyan ve yazan fonksiyonlar.
 

@@ -40,12 +40,27 @@ Adres: http://localhost:3000
 | PATCH | /tasks/:id | Gönderilen alanları günceller | 200 + güncel görev |
 | DELETE | /tasks/:id | Görevi siler | 200 + mesaj |
 
+## Ek endpointler (isteğe bağlı kısım)
+
+| Method | Endpoint | Ne yapar |
+|---|---|---|
+| GET | /tasks?status=completed | Duruma göre filtreler |
+| GET | /tasks?priority=high | Önceliğe göre filtreler |
+| GET | /tasks?sort=createdAt | En yeniden eskiye sıralar |
+| GET | /tasks?page=1&limit=10 | Sayfalama |
+| GET | /tasks/search?keyword=backend | Başlık veya açıklamada arar |
+| GET | /tasks/assignee/:name | Kişiye atanan görevleri listeler |
+| GET | /reports/completed | { "completed": 1 } |
+| GET | /reports/pending | { "pending": 3 } |
+| GET | /reports/summary | toplam, todo, inProgress, completed, highPriority sayıları |
+
 ## Hata durumları
 
 | Durum | Kod | Cevap |
 |---|---|---|
 | Görev bulunamadı | 404 | { "message": "Görev bulunamadı." } |
 | title gönderilmedi | 400 | { "message": "title alanı zorunludur." } |
+| Aramada keyword yok | 400 | { "message": "keyword alanı zorunludur." } |
 | Güncellenecek alan yok | 400 | { "message": "Güncellenecek alan belirtilmedi." } |
 
 ## Klasör yapısı
@@ -56,6 +71,7 @@ taskflow/
     app.js
     server.js
     routes/tasks.js
+    routes/reports.js
     middleware/logger.js
     utils/dosya.js
   data/tasks.json
